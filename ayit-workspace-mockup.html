@@ -1,0 +1,1298 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ayit - Interactive UI Mockup</title>
+  <style>
+    :root {
+      --ink: #28213f;
+      --muted: #7c748f;
+      --line: #e9e1f7;
+      --panel: rgba(255, 255, 255, 0.86);
+      --primary: #8b45f7;
+      --primary-deep: #7130de;
+      --primary-soft: #f0e7ff;
+      --blue-soft: #e9f8ff;
+      --pink-soft: #fff2f8;
+      --mint: #dff9ed;
+      --mint-ink: #247a55;
+      --danger: #e56d7b;
+      --warning: #fff1b7;
+      --shadow: 0 18px 44px rgba(93, 61, 152, 0.14);
+      --radius: 8px;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 14% 16%, rgba(185, 235, 255, 0.62), transparent 30%),
+        radial-gradient(circle at 84% 28%, rgba(255, 218, 242, 0.7), transparent 34%),
+        linear-gradient(135deg, #f8fcff 0%, #fff7fc 52%, #f7fbff 100%);
+    }
+
+    button, input, textarea { font: inherit; }
+    button { cursor: pointer; }
+
+    .app {
+      height: 100vh;
+      min-height: 720px;
+      display: grid;
+      grid-template-rows: 64px minmax(0, 1fr);
+      overflow: hidden;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 24px;
+      border-bottom: 1px solid rgba(235, 230, 246, 0.9);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      direction: ltr;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+      box-shadow: 0 8px 20px rgba(114, 48, 222, 0.2);
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .brand-subtitle {
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--muted);
+      direction: rtl;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      background: linear-gradient(135deg, #b497ff, #8250f2);
+    }
+
+    .ghost-button,
+    .primary-button,
+    .soft-button,
+    .danger-button,
+    .icon-button {
+      min-height: 38px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--ink);
+      font-weight: 800;
+      transition: transform 140ms ease, box-shadow 140ms ease;
+    }
+
+    .ghost-button,
+    .primary-button,
+    .soft-button,
+    .danger-button { padding: 0 14px; }
+
+    .icon-button {
+      width: 38px;
+      padding: 0;
+      font-size: 17px;
+    }
+
+    .ghost-button:hover,
+    .primary-button:hover,
+    .soft-button:hover,
+    .danger-button:hover,
+    .icon-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(93, 61, 152, 0.12);
+    }
+
+    .primary-button {
+      color: #fff;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--primary), var(--primary-deep));
+      box-shadow: 0 10px 24px rgba(114, 48, 222, 0.24);
+    }
+
+    .soft-button {
+      color: var(--primary-deep);
+      background: var(--primary-soft);
+      border-color: #dfd0fb;
+    }
+
+    .danger-button {
+      color: var(--danger);
+      border-color: #ffd4db;
+    }
+
+    .view {
+      min-height: 0;
+      overflow: hidden;
+      display: none;
+    }
+
+    .view.active { display: grid; }
+
+    .home-view {
+      padding: 32px 64px;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 24px;
+      overflow: auto;
+    }
+
+    .home-hero {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .home-title h1 {
+      margin: 0 0 8px;
+      font-size: 34px;
+      line-height: 1.15;
+    }
+
+    .home-title p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(260px, 1fr));
+      gap: 18px;
+      align-content: start;
+    }
+
+    .project-card {
+      min-height: 216px;
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(232, 222, 249, 0.95);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: 12px;
+    }
+
+    .status-pill {
+      justify-self: start;
+      min-height: 26px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      color: var(--primary-deep);
+      background: var(--primary-soft);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .status-pill.complete {
+      color: var(--mint-ink);
+      background: var(--mint);
+    }
+
+    .status-pill.draft {
+      color: #726034;
+      background: #fff4cd;
+    }
+
+    .project-card h2 {
+      margin: 0;
+      font-size: 19px;
+    }
+
+    .project-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .progress-dots {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #ded7ed;
+    }
+
+    .dot.done { background: var(--primary); }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: end;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    .wizard-view {
+      grid-template-rows: 78px minmax(0, 1fr) 56px;
+    }
+
+    .stepbar {
+      display: grid;
+      grid-template-columns: minmax(220px, 320px) minmax(0, 1fr) minmax(220px, 320px);
+      align-items: center;
+      gap: 18px;
+      padding: 14px 24px 12px;
+    }
+
+    .project-title h1 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .project-title p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      direction: rtl;
+    }
+
+    .step {
+      position: relative;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .step::before {
+      content: "";
+      position: absolute;
+      top: 15px;
+      right: 50%;
+      width: 100%;
+      height: 2px;
+      background: #dfd7f2;
+      z-index: 0;
+    }
+
+    .step:last-child::before { display: none; }
+
+    .step-dot {
+      position: relative;
+      z-index: 1;
+      width: 32px;
+      height: 32px;
+      margin: 0 auto 6px;
+      display: grid;
+      place-items: center;
+      border-radius: 999px;
+      background: #f6f2ff;
+      border: 1px solid #ddd3f5;
+    }
+
+    .step.done::before { background: #a475f1; }
+
+    .step.done .step-dot,
+    .step.active .step-dot {
+      color: #fff;
+      background: linear-gradient(135deg, #a76aff, #7432e3);
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(114, 48, 222, 0.22);
+    }
+
+    .status-card {
+      justify-self: end;
+      min-width: 220px;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      border: 1px solid #eadffc;
+      background: rgba(255, 255, 255, 0.62);
+      box-shadow: 0 10px 24px rgba(93, 61, 152, 0.08);
+    }
+
+    .status-card strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .status-card span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .workspace {
+      min-height: 0;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+      padding: 0 24px 14px;
+      direction: ltr;
+    }
+
+    .panel {
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      border: 1px solid rgba(232, 222, 249, 0.95);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+      direction: rtl;
+    }
+
+    .artifact-panel { grid-column: 1; grid-row: 1; }
+    .chat-panel { grid-column: 2; grid-row: 1; }
+
+    .panel.is-fullscreen {
+      position: fixed;
+      inset: 18px;
+      z-index: 20;
+      height: auto;
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    body.has-fullscreen .panel:not(.is-fullscreen) { visibility: hidden; }
+    body.has-fullscreen .toast { display: none; }
+
+    .panel-header {
+      min-height: 58px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .panel-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius);
+      display: grid;
+      place-items: center;
+      color: var(--primary-deep);
+      background: var(--primary-soft);
+      flex: 0 0 auto;
+    }
+
+    .panel-title h2 {
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.1;
+    }
+
+    .panel-title span {
+      display: block;
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .panel-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-switch {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      height: 36px;
+      padding: 3px;
+      border-radius: var(--radius);
+      background: #f4efff;
+      border: 1px solid #e2d6fb;
+    }
+
+    .mode-switch button {
+      height: 28px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 6px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .artifact-panel[data-mode="rendered"] [data-mode-button="rendered"],
+    .artifact-panel[data-mode="markdown"] [data-mode-button="markdown"] {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-deep));
+    }
+
+    .chat-body,
+    .artifact-body {
+      min-height: 0;
+      height: 100%;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+
+    .chat-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .message {
+      max-width: 86%;
+      padding: 13px 15px;
+      border-radius: var(--radius);
+      line-height: 1.55;
+      font-size: 14px;
+      box-shadow: 0 8px 18px rgba(93, 61, 152, 0.08);
+    }
+
+    .agent {
+      align-self: flex-start;
+      background: #f0e4ff;
+      border-top-right-radius: 2px;
+    }
+
+    .user {
+      align-self: flex-end;
+      background: #e6f6ff;
+      border-top-left-radius: 2px;
+    }
+
+    .message b { color: var(--primary-deep); }
+
+    .chat-composer {
+      padding: 12px;
+      display: grid;
+      grid-template-columns: auto auto minmax(0, 1fr) auto;
+      gap: 8px;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+      direction: rtl;
+    }
+
+    .tool-button {
+      min-height: 40px;
+      padding: 0 10px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary-deep);
+      background: #fff;
+      font-weight: 800;
+    }
+
+    .chat-input {
+      min-width: 0;
+      height: 40px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 0 12px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .artifact-body { padding: 20px; }
+
+    .md-render {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4px 10px 28px;
+      color: #221d33;
+      background: transparent;
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .md-render h1 {
+      margin: 0 0 18px;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+
+    .md-render h2 {
+      margin: 24px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #d8d1e8;
+      font-size: 20px;
+    }
+
+    .md-render p { margin: 0 0 14px; }
+    .md-render ul, .md-render ol { margin: 0 0 16px; padding-inline-start: 24px; }
+    .md-render li { margin: 6px 0; }
+
+    .md-render table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+      background: transparent;
+    }
+
+    .md-render th,
+    .md-render td {
+      border: 1px solid #d8d1e8;
+      padding: 8px 10px;
+      text-align: right;
+      vertical-align: top;
+    }
+
+    .md-render th {
+      font-weight: 800;
+      background: rgba(240, 231, 255, 0.55);
+    }
+
+    .markdown-editor {
+      display: none;
+      width: 100%;
+      min-height: 100%;
+      resize: none;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      outline: none;
+      direction: rtl;
+      color: #30294c;
+      background: rgba(255, 255, 255, 0.96);
+      line-height: 1.75;
+      font-family: "Courier New", Consolas, monospace;
+      font-size: 13px;
+    }
+
+    .artifact-panel[data-mode="markdown"] .md-render { display: none; }
+    .artifact-panel[data-mode="markdown"] .markdown-editor { display: block; }
+    .artifact-panel[data-mode="rendered"] .save-markdown { display: none; }
+    .artifact-panel[data-mode="markdown"] .generate-artifact { display: none; }
+
+    .artifact-footer {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .version-note {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .bottom-nav {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 0 24px 16px;
+    }
+
+    .bottom-nav .ghost-button:first-child { justify-self: start; }
+    .bottom-nav .ghost-button:last-child { justify-self: end; }
+
+    .step-counter {
+      color: var(--primary-deep);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      min-height: 44px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: var(--radius);
+      color: #fff;
+      font-weight: 800;
+      background: linear-gradient(135deg, #9c52ff, #7130de);
+      box-shadow: 0 18px 38px rgba(114, 48, 222, 0.28);
+    }
+
+    .toast[hidden] { display: none; }
+
+    .warning-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      color: #5c4200;
+      background: var(--warning);
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .home-view { padding: 24px; }
+      .project-grid { grid-template-columns: 1fr 1fr; }
+      .stepbar { grid-template-columns: 1fr; }
+      .status-card { justify-self: stretch; }
+      .workspace { padding-inline: 16px; }
+      .steps { overflow-x: auto; grid-template-columns: repeat(6, 92px); padding-bottom: 4px; }
+    }
+
+    @media (max-width: 680px) {
+      .project-grid { grid-template-columns: 1fr; }
+      .home-hero { align-items: stretch; flex-direction: column; }
+      .top-actions .ghost-button { display: none; }
+      .panel-header, .artifact-footer { align-items: stretch; flex-direction: column; }
+      .message { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="top-actions">
+        <div class="avatar" title="משתמש">עי</div>
+        <button class="ghost-button nav-home" type="button">הפרויקטים שלי</button>
+      </div>
+
+      <div class="brand" aria-label="Ayit">
+        <img class="brand-mark" src="ayit_doc_image_0.png" alt="Ayit" />
+        <div>
+          <div class="brand-name">Ayit</div>
+          <div class="brand-subtitle">עיניים על השוק</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="view home-view active" data-view="home">
+      <div class="home-hero">
+        <div class="home-title">
+          <h1>הפרויקטים שלי</h1>
+          <p>ניהול פרויקטי מחקר רכש, המשך עבודה קיימת ויצירת יוזמות חדשות.</p>
+        </div>
+        <button class="primary-button start-project" type="button">+ פרויקט חדש</button>
+      </div>
+
+      <div class="project-grid" aria-label="רשימת פרויקטים">
+        <article class="project-card">
+          <span class="status-pill complete">הושלם</span>
+          <h2>פרויקט רכש אסטרטגי</h2>
+          <p>מחקר שוק והכנת המלצה לרכש מערכת ארגונית מרכזית.</p>
+          <div class="progress-dots">שלב 6 מתוך 6 <span class="dot done"></span><span class="dot done"></span><span class="dot done"></span><span class="dot done"></span><span class="dot done"></span><span class="dot done"></span></div>
+          <div class="card-actions">
+            <button class="primary-button open-step" data-step="6" type="button">פתיחה</button>
+            <button class="ghost-button" type="button">שכפול</button>
+            <button class="danger-button" type="button">מחיקה</button>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <span class="status-pill">פעיל</span>
+          <h2>פלטפורמת סייבר</h2>
+          <p>בחינת ספקים ופתרונות SOC לארגון עם דרישות אבטחת מידע גבוהות.</p>
+          <div class="progress-dots">שלב 3 מתוך 6 <span class="dot done"></span><span class="dot done"></span><span class="dot done"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="card-actions">
+            <button class="primary-button open-step" data-step="3" type="button">המשך</button>
+            <button class="ghost-button" type="button">עריכה</button>
+            <button class="danger-button" type="button">מחיקה</button>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <span class="status-pill">פעיל</span>
+          <h2>הנגשת תשתיות ענן</h2>
+          <p>הגדרת חלופות למעבר מבוקר משירותי On-Premise למודל ענן מאובטח.</p>
+          <div class="progress-dots">שלב 2 מתוך 6 <span class="dot done"></span><span class="dot done"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="card-actions">
+            <button class="primary-button open-step" data-step="2" type="button">המשך</button>
+            <button class="ghost-button" type="button">עריכה</button>
+            <button class="danger-button" type="button">מחיקה</button>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <span class="status-pill draft">טיוטה</span>
+          <h2>פלטפורמת תקשורת</h2>
+          <p>חקירה ראשונית של פתרונות תקשורת מאובטחת לשלוחות שטח.</p>
+          <div class="progress-dots">שלב 1 מתוך 6 <span class="dot done"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+          <div class="card-actions">
+            <button class="primary-button open-step" data-step="1" type="button">המשך</button>
+            <button class="ghost-button" type="button">עריכה</button>
+            <button class="danger-button" type="button">מחיקה</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view wizard-view" data-view="wizard">
+      <section class="stepbar" aria-label="התקדמות הפרויקט">
+        <div class="project-title">
+          <h1>מרחב עבודה לפרויקט רכש</h1>
+          <p class="step-subtitle">שיחה, תוצר וגרסאות במקום אחד</p>
+        </div>
+
+        <nav class="steps" aria-label="שלבי האשף"></nav>
+
+        <aside class="status-card">
+          <strong class="status-title">סטטוס שלב</strong>
+          <span class="status-text">אפשר לשאול, לערוך או ליצור גרסה חדשה</span>
+        </aside>
+      </section>
+
+      <main class="workspace">
+        <section class="panel chat-panel" aria-label="שיחה עם הסוכן">
+          <div class="panel-header">
+            <div class="panel-title">
+              <div class="panel-icon">💬</div>
+              <div>
+                <h2>שיחה עם הסוכן</h2>
+                <span class="chat-subtitle"></span>
+              </div>
+            </div>
+            <div class="panel-actions">
+              <button class="icon-button" type="button" title="רענון שיחה">↺</button>
+              <button class="icon-button fullscreen-toggle" type="button" title="הרחב" data-fullscreen-target="chat">⛶</button>
+            </div>
+          </div>
+
+          <div class="chat-body"></div>
+
+          <div class="chat-composer">
+            <button class="tool-button" type="button" title="העלאת קובץ"><span>📎</span><span>קובץ</span></button>
+            <button class="tool-button" type="button" title="הקלטה קולית"><span>🎙</span><span>קול</span></button>
+            <input class="chat-input" type="text" placeholder="הקלד הודעה או שאל שאלה..." />
+            <button class="primary-button" type="button" title="שלח">שליחה</button>
+          </div>
+        </section>
+
+        <section class="panel artifact-panel" aria-label="תוצר שנוצר" data-mode="rendered">
+          <div class="panel-header">
+            <div class="panel-title">
+              <div class="panel-icon">📄</div>
+              <div>
+                <h2 class="artifact-title">תוצר שנוצר</h2>
+                <span class="artifact-subtitle">תצוגה או עריכת Markdown</span>
+              </div>
+            </div>
+            <div class="panel-actions">
+              <div class="mode-switch" aria-label="מצב תצוגת התוצר">
+                <button type="button" data-mode-button="rendered">תצוגה</button>
+                <button type="button" data-mode-button="markdown">Markdown</button>
+              </div>
+              <button class="ghost-button" type="button">גרסאות</button>
+              <button class="icon-button fullscreen-toggle" type="button" title="מסך מלא" data-fullscreen-target="artifact">⛶</button>
+            </div>
+          </div>
+
+          <div class="artifact-body">
+            <article class="md-render"></article>
+            <textarea class="markdown-editor" spellcheck="false"></textarea>
+          </div>
+
+          <div class="artifact-footer">
+            <span class="version-note">Markdown מיועד לעריכה ישירה. אחרי שמירה חוזרים לתצוגה.</span>
+            <div class="panel-actions">
+              <button class="ghost-button" type="button">יצוא</button>
+              <button class="soft-button save-markdown" type="button">שמירת שינויים</button>
+              <button class="primary-button generate-artifact" type="button">Regenerate</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="bottom-nav">
+        <button class="ghost-button prev-step" type="button">לשלב הקודם →</button>
+        <div class="step-counter"></div>
+        <button class="ghost-button next-step" type="button">← לשלב הבא</button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="toast" role="status" hidden>
+    <span class="warning-dot">!</span>
+    יש ליצור את התוצר לפני מעבר לשלב הבא
+  </div>
+
+  <script>
+    const steps = [
+      {
+        id: 1,
+        label: "ראיון",
+        title: "ראיון חופשי",
+        artifactTitle: "סיכום גילוי",
+        status: "טיוטת סיכום מוכנה",
+        chat: [
+          ["agent", "ברוכים הבאים לשלב הגילוי. אשאל שאלות קצרות כדי להפוך צורך לא ברור לשאלת מחקר מדידה."],
+          ["agent", "מה הכאב המרכזי בתהליך הקיים, ומי מושפע ממנו ביום-יום?"],
+          ["user", "הבעיה היא שקשה לאסוף תמונת מצב מלאה לפני החלטת רכש, וזה יוצר עיכובים."]
+        ],
+        md: `# סיכום גילוי
+
+## הצהרת בעיה
+תהליך הרכש דורש איסוף מידע ידני ממספר בעלי עניין ומקורות, מה שיוצר עיכובים וחוסר אחידות.
+
+## שאלת מחקר מרכזית
+מהי הדרך האופטימלית לאפיין ולבחור פתרון רכש תחת אילוצי זמן, תקציב ואבטחת מידע?
+
+## מדדי הצלחה
+- קיצור זמן הכנת חומרי הנהלה
+- שיפור איכות השוואת ספקים
+- הפחתת חוסרי מידע לפני החלטה
+
+## מידע חסר
+- רשימת בעלי עניין מלאה
+- אילוצי תקציב
+- מערכות קיימות שיש להתחשב בהן`
+      },
+      {
+        id: 2,
+        label: "טופס",
+        title: "טופס הגדרת בעיה",
+        artifactTitle: "טופס פרויקט מובנה",
+        status: "הטופס מולא על בסיס הראיון",
+        chat: [
+          ["agent", "מילאתי את טופס הגדרת הבעיה על בסיס הסיכום הקודם."],
+          ["agent", "זיהיתי שחסר פירוט על אילוצי רגולציה ואבטחת מידע. אפשר להשלים כאן או לערוך ישירות ב-Markdown."],
+          ["user", "נוסיף שיש דרישה לעמידה במדיניות אבטחת מידע ארגונית."]
+        ],
+        md: `# טופס הגדרת בעיה ושאלת מחקר
+
+## חלק א׳ - מידע כללי
+שם הפרויקט: פרויקט רכש ארגוני  
+בעלי עניין: רכש, תפעול, אבטחת מידע, כספים, משתמשי קצה
+
+## חלק ב׳ - תיאור הבעיה
+התהליך הקיים איטי, מבוזר ותלוי בעבודת מחקר ידנית.
+
+## חלק ג׳ - שאלת המחקר
+מהי הדרך האופטימלית לבחור פתרון רכש תחת אילוצי זמן, תקציב, אבטחת מידע ותפעול?
+
+## חלק ד׳ - מדדי הצלחה
+| תחום | KPI | יעד |
+|---|---|---|
+| זמן | זמן הכנת חומרים | קיצור משמעותי |
+| איכות | שלמות השוואת ספקים | גבוהה |
+| סיכון | פערי מידע לפני החלטה | נמוכים |
+
+## חלק ה׳ - אילוצים
+- תקציב
+- אבטחת מידע
+- מערכות Legacy
+- אילוצים מבצעיים`
+      },
+      {
+        id: 3,
+        label: "מחקר שוק",
+        title: "מחקר שוק",
+        artifactTitle: "דוח מחקר שוק",
+        status: "נוצרה גרסת מחקר ראשונה",
+        chat: [
+          ["agent", "הכנתי מטרות למחקר השוק: ספקים מקומיים, מגמות בינלאומיות, מודלי שירות וסיכונים."],
+          ["user", "הוסף גם השוואת מודלי תמחור בין ספקים מקומיים לבינלאומיים."],
+          ["agent", "אשלב את מודלי התמחור בגרסה הבאה של הדוח."]
+        ],
+        md: `# דוח מחקר שוק
+
+הדוח מסכם את תמונת השוק הנוכחית עבור פרויקט רכש ארגוני, כולל מגמות, ספקים, מודלי שירות וסיכוני יישום.
+
+## מטרת המחקר
+זיהוי חלופות המתאימות לסביבת Legacy, רגולציה, שליטה ובקרה ואילוצי אבטחת מידע.
+
+## כיסוי שוק
+- ספקים מקומיים
+- פתרונות ענן ו-Hybrid
+- אינטגרטורים
+- מודלי תמחור
+- סיכוני תלות בספק
+
+## ממצאים מרכזיים
+| קטגוריה | ממצא | רלוונטיות |
+|---|---|---|
+| ספקים מקומיים | קיימים אינטגרטורים עם ניסיון בארגונים ציבוריים וביטחוניים. | גבוהה |
+| מגמות בינלאומיות | מעבר לפלטפורמות מודולריות עם יכולות AI לאוטומציה. | גבוהה |
+| מודלי תמחור | שילוב בין רישוי SaaS, הטמעה, תחזוקה ושירותים מקצועיים. | בינונית |
+| סיכון מרכזי | תלות בספק יחיד ועלויות מעבר גבוהות. | גבוהה |`
+      },
+      {
+        id: 4,
+        label: "פתרונות",
+        title: "יצירת פתרונות אפשריים",
+        artifactTitle: "טבלת חלופות",
+        status: "הופקו חלופות ראשוניות",
+        chat: [
+          ["agent", "בשלב הזה אני מציע פתרונות אפשריים על בסיס הראיון, הטופס ומחקר השוק."],
+          ["agent", "לאחר לחיצה על Regenerate אעדכן את רשימת החלופות וההמלצה."],
+          ["user", "חשוב שההמלצה תתחשב בסיכון הטמעה ולא רק בעלות."]
+        ],
+        md: `# פתרונות אפשריים
+
+## טבלת חלופות
+| פתרון | יתרונות | חסרונות |
+|---|---|---|
+| פתרון מקומי מלא | התאמה רגולטורית, תמיכה מקומית | תלות בספק, חדשנות מוגבלת |
+| פתרון בינלאומי בענן | יכולות מתקדמות, קצב פיתוח גבוה | מורכבות אבטחת מידע וריבונות מידע |
+| פתרון Hybrid | איזון בין שליטה לחדשנות | מורכבות אינטגרציה ותפעול |
+
+## המלצה ראשונית
+להמשיך לבחינת פתרון Hybrid, משום שהוא מאפשר התקדמות הדרגתית תוך הפחתת סיכון מעבר חד.`
+      },
+      {
+        id: 5,
+        label: "ספקים",
+        title: "מחקר עומק על פתרונות וספקים",
+        artifactTitle: "ניתוח ספקים",
+        status: "מחקר עומק מוכן לעיון",
+        chat: [
+          ["agent", "בחר את החלופות שתרצה לחקור לעומק. אפשר לבחור יותר מאחת."],
+          ["user", "נתמקד ב-Hybrid ובפתרון מקומי מלא."],
+          ["agent", "אכין מחקר עומק הכולל הגדרה, ספקים אפשריים, יתרונות, חסרונות וסיכונים."]
+        ],
+        md: `# מחקר עומק: פתרונות וספקים
+
+## פתרון Hybrid
+מענה המשלב רכיבי ענן עם רכיבים מקומיים כדי לשמור על שליטה במידע רגיש.
+
+### יתרונות
+- מעבר הדרגתי
+- שליטה טובה יותר בסיכוני אבטחת מידע
+- אפשרות לשלב חדשנות ללא החלפה מלאה
+
+### חסרונות
+- מורכבות אינטגרציה
+- צורך בממשקי ניהול ובקרה ברורים
+
+## פתרון מקומי מלא
+פתרון הנשען על ספקים מקומיים ותשתיות קיימות.
+
+### יתרונות
+- תמיכה מקומית
+- התאמה טובה לדרישות רגולציה
+
+### חסרונות
+- סיכון תלות בספק
+- קצב חדשנות איטי יותר`
+      },
+      {
+        id: 6,
+        label: "הנהלה",
+        title: "מסמך הנהלה מסכם",
+        artifactTitle: "מצגת/מסמך הנהלה",
+        status: "מסמך מסכם מוכן",
+        chat: [
+          ["agent", "אני מציע מבנה למסמך הסופי: הקשר, מצב קיים, מחקר שוק, חלופות, המלצה, סיכונים והחלטות נדרשות."],
+          ["user", "הוסף שקף שמרכז החלטות נדרשות מההנהלה."],
+          ["agent", "עודכן. המסמך יבליט את ההחלטות והבקשות מההנהלה בסוף."]
+        ],
+        md: `# מסמך הנהלה מסכם
+
+## מטרת הדיון
+לאשר כיוון רכש מומלץ ולהנחות על המשך מחקר עומק או יציאה לתהליך התקשרות.
+
+## תמונת מצב
+- תהליך קיים מבוזר ואיטי
+- נדרש שיפור באיכות חומרי ההחלטה
+- קיימים אילוצי אבטחת מידע ותפעול
+
+## המלצה
+להתקדם לבחינת פתרון Hybrid עם השוואה ממוקדת מול פתרון מקומי מלא.
+
+## סיכונים ומיטיגציות
+| סיכון | השפעה | מיטיגציה |
+|---|---|---|
+| תלות בספק | גבוהה | דרישות יציאה וחוזה שירות ברור |
+| מורכבות אינטגרציה | בינונית | פיילוט מדורג |
+| אבטחת מידע | גבוהה | בדיקת ארכיטקטורה מוקדמת |
+
+## החלטות נדרשות מההנהלה
+1. אישור המשך מחקר עומק
+2. אישור מסגרת תקציבית ראשונית
+3. קביעת בעלי עניין מחייבים להמשך`
+      }
+    ];
+
+    const state = { currentStep: 1 };
+
+    const homeView = document.querySelector('[data-view="home"]');
+    const wizardView = document.querySelector('[data-view="wizard"]');
+    const stepsNav = document.querySelector(".steps");
+    const chatBody = document.querySelector(".chat-body");
+    const mdRender = document.querySelector(".md-render");
+    const markdownEditor = document.querySelector(".markdown-editor");
+    const artifactPanel = document.querySelector(".artifact-panel");
+    const toast = document.querySelector(".toast");
+
+    function showHome() {
+      homeView.classList.add("active");
+      wizardView.classList.remove("active");
+      closeFullscreen();
+    }
+
+    function showWizard(step = 1) {
+      homeView.classList.remove("active");
+      wizardView.classList.add("active");
+      setStep(step);
+    }
+
+    function markdownToHtml(markdown) {
+      const lines = markdown.trim().split("\n");
+      let html = "";
+      let inUl = false;
+      let inOl = false;
+      let inTable = false;
+      const closeLists = () => {
+        if (inUl) { html += "</ul>"; inUl = false; }
+        if (inOl) { html += "</ol>"; inOl = false; }
+      };
+      const closeTable = () => {
+        if (inTable) { html += "</tbody></table>"; inTable = false; }
+      };
+      const inline = (text) => text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          closeLists();
+          closeTable();
+          continue;
+        }
+        if (line.startsWith("|") && line.endsWith("|")) {
+          closeLists();
+          const cells = line.slice(1, -1).split("|").map((cell) => inline(cell.trim()));
+          const isDivider = cells.every((cell) => /^-+$/.test(cell.replace(/ /g, "")));
+          if (isDivider) continue;
+          if (!inTable) {
+            html += "<table><tbody>";
+            inTable = true;
+            html += `<tr>${cells.map((cell) => `<th>${cell}</th>`).join("")}</tr>`;
+          } else {
+            html += `<tr>${cells.map((cell) => `<td>${cell}</td>`).join("")}</tr>`;
+          }
+          continue;
+        }
+        closeTable();
+        if (line.startsWith("# ")) {
+          closeLists();
+          html += `<h1>${inline(line.slice(2))}</h1>`;
+        } else if (line.startsWith("## ")) {
+          closeLists();
+          html += `<h2>${inline(line.slice(3))}</h2>`;
+        } else if (line.startsWith("### ")) {
+          closeLists();
+          html += `<h2>${inline(line.slice(4))}</h2>`;
+        } else if (line.startsWith("- ")) {
+          if (!inUl) { closeLists(); html += "<ul>"; inUl = true; }
+          html += `<li>${inline(line.slice(2))}</li>`;
+        } else if (/^\d+\.\s/.test(line)) {
+          if (!inOl) { closeLists(); html += "<ol>"; inOl = true; }
+          html += `<li>${inline(line.replace(/^\d+\.\s/, ""))}</li>`;
+        } else {
+          closeLists();
+          html += `<p>${inline(line).replace(/  $/, "<br>")}</p>`;
+        }
+      }
+      closeLists();
+      closeTable();
+      return html;
+    }
+
+    function setArtifactMode(mode) {
+      artifactPanel.dataset.mode = mode;
+      document.querySelector(".artifact-subtitle").textContent = mode === "markdown"
+        ? "Markdown · עריכה ישירה של התוצר"
+        : "תצוגה או עריכת Markdown";
+    }
+
+    function renderSteps() {
+      stepsNav.innerHTML = steps.map((step) => `
+        <button class="step" type="button" data-step="${step.id}">
+          <span class="step-dot">${step.id}</span>
+          ${step.label}
+        </button>
+      `).join("");
+    }
+
+    function setStep(stepId) {
+      const step = steps.find((item) => item.id === Number(stepId)) ?? steps[0];
+      state.currentStep = step.id;
+      document.querySelector(".project-title h1").textContent = step.title;
+      document.querySelector(".step-subtitle").textContent = `שלב ${step.id} מתוך 6 · ${step.label}`;
+      document.querySelector(".status-title").textContent = step.status;
+      document.querySelector(".status-text").textContent = "אפשר לשאול, לערוך, ליצור גרסה חדשה או לעבור שלב";
+      document.querySelector(".chat-subtitle").textContent = `שלב ${step.id} מתוך 6 · ${step.label}`;
+      document.querySelector(".artifact-title").textContent = step.artifactTitle;
+      document.querySelector(".step-counter").textContent = `שלב ${step.id} מתוך 6`;
+      document.querySelector(".prev-step").disabled = step.id === 1;
+      document.querySelector(".next-step").disabled = step.id === 6;
+
+      document.querySelectorAll(".step").forEach((button) => {
+        const id = Number(button.dataset.step);
+        button.classList.toggle("active", id === step.id);
+        button.classList.toggle("done", id < step.id);
+      });
+
+      chatBody.innerHTML = step.chat.map(([type, text]) => `
+        <div class="message ${type === "agent" ? "agent" : "user"}">
+          <b>${type === "agent" ? "סוכן Ayit" : "אתה"}</b><br>${text}
+        </div>
+      `).join("");
+
+      markdownEditor.value = step.md;
+      mdRender.innerHTML = markdownToHtml(step.md);
+      setArtifactMode("rendered");
+      closeFullscreen();
+      chatBody.scrollTop = 0;
+      document.querySelector(".artifact-body").scrollTop = 0;
+    }
+
+    function closeFullscreen() {
+      document.body.classList.remove("has-fullscreen");
+      document.querySelectorAll(".panel.is-fullscreen").forEach((panel) => panel.classList.remove("is-fullscreen"));
+      document.querySelectorAll(".fullscreen-toggle").forEach((button) => {
+        button.textContent = "⛶";
+        button.title = button.dataset.fullscreenTarget === "chat" ? "הרחב" : "מסך מלא";
+      });
+    }
+
+    function showToast() {
+      toast.hidden = false;
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => { toast.hidden = true; }, 2200);
+    }
+
+    renderSteps();
+    setStep(1);
+
+    document.querySelector(".nav-home").addEventListener("click", showHome);
+    document.querySelector(".start-project").addEventListener("click", () => showWizard(1));
+    document.querySelectorAll(".open-step").forEach((button) => {
+      button.addEventListener("click", () => showWizard(button.dataset.step));
+    });
+
+    stepsNav.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-step]");
+      if (button) setStep(button.dataset.step);
+    });
+
+    document.querySelector(".prev-step").addEventListener("click", () => {
+      if (state.currentStep > 1) setStep(state.currentStep - 1);
+    });
+
+    document.querySelector(".next-step").addEventListener("click", () => {
+      if (state.currentStep < 6) setStep(state.currentStep + 1);
+      else showToast();
+    });
+
+    document.querySelector(".generate-artifact").addEventListener("click", () => {
+      const button = document.querySelector(".generate-artifact");
+      button.textContent = "Regenerate";
+      showToast();
+    });
+
+    artifactPanel.querySelectorAll("[data-mode-button]").forEach((button) => {
+      button.addEventListener("click", () => setArtifactMode(button.dataset.modeButton));
+    });
+
+    artifactPanel.querySelector(".save-markdown").addEventListener("click", () => {
+      const step = steps.find((item) => item.id === state.currentStep);
+      step.md = markdownEditor.value;
+      mdRender.innerHTML = markdownToHtml(step.md);
+      setArtifactMode("rendered");
+    });
+
+    const panelByName = {
+      chat: document.querySelector(".chat-panel"),
+      artifact: document.querySelector(".artifact-panel")
+    };
+
+    document.querySelectorAll(".fullscreen-toggle").forEach((button) => {
+      button.addEventListener("click", () => {
+        const panel = panelByName[button.dataset.fullscreenTarget];
+        const isOpen = panel.classList.contains("is-fullscreen");
+        closeFullscreen();
+        if (!isOpen) {
+          document.body.classList.add("has-fullscreen");
+          panel.classList.add("is-fullscreen");
+          button.textContent = "↙";
+          button.title = "חזרה לתצוגה מפוצלת";
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeFullscreen();
+    });
+  </script>
+</body>
+</html>
